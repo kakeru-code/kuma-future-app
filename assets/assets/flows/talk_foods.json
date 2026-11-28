@@ -1,0 +1,389 @@
+{
+    "flow_id": "food",
+    "label": "食べ物",
+    "version": 2,
+    "start": "food_topic",
+    "nodes": {
+
+        "food_topic": {
+            "type": "free_text",
+            "role": "topic",
+            "text": "どの食べ物を教えてくれるんだ？",
+            "free_text_hint": "例：太平燕、いきなり団子",
+            "note_label": "食べ物の名前",
+            "reactions": ["{topic}か！うまそうな名前だな！", "{topic}っていうんだな！気になるぜ！"],
+            "next": "food_last"
+        },
+
+        "food_last": {
+            "type": "choice",
+            "role": "connection",
+            "text": "{topic}、最後に食べたのはいつごろだ？",
+            "note_label": "最後に食べたのは",
+            "choices": [
+                {"id": "this_week", "label": "今週", "reactions": ["今週食べたのか！まだ味を覚えてそうだな！"]},
+                {"id": "this_month", "label": "今月", "reactions": ["今月食べたんだな！"]},
+                {"id": "before", "label": "もっと前", "reactions": ["けっこう前なんだな！"]},
+                {"id": "never", "label": "食べたことない", "face": "surprised",
+                 "reactions": ["食べたことないのか！それでも教えてくれるなんて、うれしいぜ！"], "next": "food_never_from"}
+            ],
+            "next": "food_where"
+        },
+
+        "food_where": {
+            "type": "choice",
+            "role": "connection",
+            "text": "どこで食べたんだ？",
+            "note_label": "どこで食べたか",
+            "choices": [
+                {"id": "home", "label": "家", "next": "food_home"},
+                {"id": "school_lunch", "label": "給食", "next": "food_lunch"},
+                {"id": "store", "label": "お店", "next": "food_store"},
+                {"id": "festival", "label": "お祭り・イベント", "next": "food_festival"},
+                {"id": "other", "label": "その他", "free_text": true, "free_text_prompt": "どこで食べたんだ？",
+                 "reactions": ["「{answer}」で食べたんだな！"], "next": "food_who"}
+            ],
+            "reactions": ["{choice}で食べたんだな！"]
+        },
+
+        "food_home": {
+            "type": "choice",
+            "role": "connection_detail",
+            "text": "だれが用意してくれたんだ？",
+            "note_label": "だれが用意したか",
+            "choices": [
+                {"id": "family_made", "label": "家の人が作った", "reactions": ["家で作れるのか！すごいな！"]},
+                {"id": "helped", "label": "自分も手伝った", "reactions": ["手伝ったのか！えらいぜ！"]},
+                {"id": "bought", "label": "買ってきた", "reactions": ["買ってきたんだな！"]},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
+            ],
+            "next": "food_who"
+        },
+
+        "food_lunch": {
+            "type": "choice",
+            "role": "connection_detail",
+            "text": "給食には、どれくらい出るんだ？",
+            "note_label": "給食に出る回数",
+            "choices": [
+                {"id": "often", "label": "よく出る", "reactions": ["よく出るのか！人気なんだな！"]},
+                {"id": "sometimes", "label": "ときどき", "reactions": ["ときどき出るんだな！"]},
+                {"id": "rarely", "label": "たまに", "reactions": ["たまにしか出ないのか！出たらうれしいな！"]}
+            ],
+            "next": "food_like"
+        },
+
+        "food_store": {
+            "type": "choice",
+            "role": "connection_detail",
+            "text": "どのあたりのお店だ？",
+            "note_label": "お店のあたり",
+            "choices": [
+                {"id": "kumamoto_city", "label": "熊本市"},
+                {"id": "in_pref", "label": "熊本市の外（県内）"},
+                {"id": "outside_pref", "label": "熊本県の外", "face": "surprised",
+                 "reactions": ["熊本の外でも食べられるのか！"]},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
+            ],
+            "reactions": ["{choice}のお店なんだな！"],
+            "next": "food_who"
+        },
+
+        "food_festival": {
+            "type": "free_text",
+            "role": "connection_detail",
+            "text": "なんのお祭りやイベントだ？（例：夏祭り）",
+            "note_label": "お祭り・イベント",
+            "pass_label": "わからない",
+            "reactions": ["「{answer}」で食べたんだな！楽しそうだぜ！"],
+            "next": "food_who"
+        },
+
+        "food_who": {
+            "type": "choice",
+            "role": "connection_detail",
+            "text": "だれと食べたんだ？",
+            "note_label": "だれと食べたか",
+            "choices": [
+                {"id": "family", "label": "家族", "reactions": ["家族と食べたんだな！いいな！"]},
+                {"id": "friend", "label": "友達", "reactions": ["友達と食べたんだな！楽しそうだぜ！"]},
+                {"id": "alone", "label": "一人", "reactions": ["一人で食べたんだな！"]},
+                {"id": "unsure", "label": "おぼえてない", "reactions": ["そっか、大丈夫だぜ！"]}
+            ],
+            "next": "food_like"
+        },
+
+        "food_like": {
+            "type": "choice",
+            "role": "feeling",
+            "text": "{topic}、好きか？",
+            "note_label": "好きか",
+            "choices": [
+                {"id": "love", "label": "大好き", "reactions": ["大好きなのか！おれも食べてみたいぜ！"]},
+                {"id": "like", "label": "好き", "reactions": ["好きなんだな！"]},
+                {"id": "normal", "label": "ふつう", "reactions": ["ふつうなんだな！"]},
+                {"id": "dislike", "label": "苦手", "face": "normal",
+                 "reactions": ["苦手なんだな。教えてくれてありがとな！"], "next": "food_bad"},
+                {"id": "unsure", "label": "よくわからない", "reactions": ["そっか、わからないんだな！"], "next": "food_break"}
+            ],
+            "next": "food_good"
+        },
+
+        "food_good": {
+            "type": "choice",
+            "role": "feeling_reason",
+            "text": "いちばんいいところはどこだ？",
+            "note_label": "いいところ",
+            "choices": [
+                {"id": "taste", "label": "味"},
+                {"id": "texture", "label": "食感"},
+                {"id": "smell", "label": "におい"},
+                {"id": "look", "label": "見た目"},
+                {"id": "memory", "label": "思い出", "reactions": ["思い出があるんだな！いいな！"]}
+            ],
+            "reactions": ["{choice}がいいんだな！メモしておくぜ！"],
+            "next": "food_break"
+        },
+
+        "food_bad": {
+            "type": "choice",
+            "role": "feeling_reason",
+            "text": "どこが苦手なんだ？",
+            "note_label": "苦手なところ",
+            "reaction_face": "normal",
+            "choices": [
+                {"id": "taste", "label": "味"},
+                {"id": "texture", "label": "食感"},
+                {"id": "smell", "label": "におい"},
+                {"id": "look", "label": "見た目"},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
+            ],
+            "reactions": ["{choice}が苦手なんだな。そういう声も大事だぜ！"],
+            "next": "food_break"
+        },
+
+        "food_break": {
+            "type": "choice",
+            "role": "break",
+            "text": "ありがとな！もっと教えてくれるか？",
+            "choices": [
+                {"id": "more", "label": "もっと教える", "reactions": ["やったぜ！"], "next": "food_detail_1"},
+                {"id": "stop", "label": "ここまでにする", "reactions": ["わかったぜ！"], "next": "food_share"}
+            ]
+        },
+
+        "food_detail_1": {
+            "type": "pool",
+            "candidates": ["food_taste", "food_texture", "food_temp"]
+        },
+
+        "food_taste": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "どんな味だ？",
+            "note_label": "味",
+            "choices": [
+                {"id": "sweet", "label": "あまい", "reactions": ["あまいのか！"]},
+                {"id": "salty", "label": "しょっぱい", "reactions": ["しょっぱいのか！"]},
+                {"id": "spicy", "label": "からい", "reactions": ["からいのか！"]},
+                {"id": "sour", "label": "すっぱい", "reactions": ["すっぱいのか！"]},
+                {"id": "mixed", "label": "いろんな味", "reactions": ["いろんな味がするんだな！"]}
+            ],
+            "next": "food_detail_2"
+        },
+
+        "food_texture": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "かんだ感じはどうだ？",
+            "note_label": "食感",
+            "choices": [
+                {"id": "chewy", "label": "もちもち"},
+                {"id": "crunchy", "label": "シャキシャキ"},
+                {"id": "slippery", "label": "ツルツル"},
+                {"id": "soft", "label": "やわらかい"},
+                {"id": "crispy", "label": "カリカリ"}
+            ],
+            "reactions": ["「{choice}」なのか！おもしろいな！"],
+            "next": "food_detail_2"
+        },
+
+        "food_temp": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "あったかい？つめたい？",
+            "note_label": "あたたかさ",
+            "choices": [
+                {"id": "hot", "label": "あったかい"},
+                {"id": "cold", "label": "つめたい"},
+                {"id": "both", "label": "どっちもある"}
+            ],
+            "reactions": ["{choice}んだな！"],
+            "next": "food_detail_2"
+        },
+
+        "food_detail_2": {
+            "type": "pool",
+            "candidates": ["food_color", "food_ingredient"]
+        },
+
+        "food_color": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "何色っぽい食べ物だ？",
+            "note_label": "色",
+            "choices": [
+                {"id": "white", "label": "白"},
+                {"id": "brown", "label": "茶色"},
+                {"id": "yellow", "label": "黄色"},
+                {"id": "red", "label": "赤"},
+                {"id": "green", "label": "緑"},
+                {"id": "colorful", "label": "いろんな色"}
+            ],
+            "reactions": ["{choice}っぽいんだな！想像してみるぜ！"],
+            "next": "food_kumamoto_1"
+        },
+
+        "food_ingredient": {
+            "type": "free_text",
+            "role": "deep_dive",
+            "text": "入っているもので、知っているものを1つ教えてくれ！（例：春雨）",
+            "note_label": "入っているもの",
+            "pass_label": "わからない",
+            "reactions": ["「{answer}」が入ってるのか！", "「{answer}」か！メモしておくぜ！"],
+            "next": "food_kumamoto_1"
+        },
+
+        "food_kumamoto_1": {
+            "type": "pool",
+            "candidates": ["food_often", "food_compare"]
+        },
+
+        "food_often": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "いつ食べることが多いんだ？",
+            "note_label": "よく食べるとき",
+            "choices": [
+                {"id": "usual", "label": "ふだん", "reactions": ["ふだんから食べるんだな！"]},
+                {"id": "special", "label": "特別な日"},
+                {"id": "summer", "label": "夏"},
+                {"id": "winter", "label": "冬"},
+                {"id": "lunch_day", "label": "給食の日"}
+            ],
+            "reactions": ["{choice}に食べることが多いんだな！"],
+            "next": "food_kumamoto_2"
+        },
+
+        "food_compare": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "小さいころとくらべて、食べることは増えたか？",
+            "note_label": "前とくらべて",
+            "choices": [
+                {"id": "more", "label": "増えた", "reactions": ["増えたのか！今の熊本の大事な情報だぜ！"]},
+                {"id": "less", "label": "へった", "reactions": ["へったのか！それも大事な情報だぜ！"]},
+                {"id": "same", "label": "かわらない", "reactions": ["ずっと同じくらいなんだな！"]},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
+            ],
+            "next": "food_kumamoto_2"
+        },
+
+        "food_kumamoto_2": {
+            "type": "pool",
+            "candidates": ["food_known", "food_recommend"]
+        },
+
+        "food_known": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "熊本の外の人も、知ってると思うか？",
+            "note_label": "熊本の外での知られ方",
+            "choices": [
+                {"id": "known", "label": "知ってると思う", "reactions": ["有名なんだな！"]},
+                {"id": "unknown", "label": "知らないと思う", "reactions": ["熊本ならではなんだな！"]},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
+            ],
+            "next": "food_share"
+        },
+
+        "food_recommend": {
+            "type": "free_text",
+            "role": "deep_dive",
+            "text": "熊本に来た人にすすめるなら、ひとことでなんて言う？（例：スープがやさしい味）",
+            "note_label": "おすすめのひとこと",
+            "pass_label": "パス",
+            "reactions": ["「{answer}」…いいすすめ方だな！", "「{answer}」か！食べたくなってきたぜ！"],
+            "next": "food_share"
+        },
+
+        "food_never_from": {
+            "type": "choice",
+            "role": "connection_detail",
+            "text": "名前は、どこで知ったんだ？",
+            "note_label": "どこで知ったか",
+            "choices": [
+                {"id": "family", "label": "家の人", "reactions": ["家の人から聞いたんだな！"]},
+                {"id": "school", "label": "学校", "reactions": ["学校で知ったんだな！"]},
+                {"id": "tv_net", "label": "テレビ・ネット", "reactions": ["テレビやネットで見たんだな！"]},
+                {"id": "saw_store", "label": "お店で見た", "reactions": ["お店で見かけたんだな！"]},
+                {"id": "other", "label": "その他", "free_text": true, "free_text_prompt": "どこで知ったんだ？",
+                 "reactions": ["「{answer}」で知ったんだな！"]}
+            ],
+            "next": "food_never_guess"
+        },
+
+        "food_never_guess": {
+            "type": "choice",
+            "role": "connection_detail",
+            "text": "どんな食べ物だと思う？",
+            "note_label": "どんな食べ物だと思うか",
+            "choices": [
+                {"id": "meal", "label": "ごはん・おかず"},
+                {"id": "snack", "label": "おやつ"},
+                {"id": "soup_noodle", "label": "スープ・めん"},
+                {"id": "unsure", "label": "わからない", "reactions": ["なぞの食べ物なんだな！"]}
+            ],
+            "reactions": ["{choice}だと思うんだな！"],
+            "next": "food_never_want"
+        },
+
+        "food_never_want": {
+            "type": "choice",
+            "role": "feeling",
+            "text": "{topic}、食べてみたいか？",
+            "note_label": "食べてみたいか",
+            "choices": [
+                {"id": "want", "label": "食べてみたい", "reactions": ["いつか食べられるといいな！"]},
+                {"id": "scary", "label": "ちょっとこわい", "face": "normal", "reactions": ["初めてのものは、ちょっとこわいよな。"]},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、わからないんだな！"]}
+            ],
+            "next": "food_never_known"
+        },
+
+        "food_never_known": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "熊本の外の人も、知ってると思うか？",
+            "note_label": "熊本の外での知られ方",
+            "choices": [
+                {"id": "known", "label": "知ってると思う", "reactions": ["有名なんだな！"]},
+                {"id": "unknown", "label": "知らないと思う", "reactions": ["熊本ならではなんだな！"]},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
+            ],
+            "next": "food_share"
+        },
+
+        "food_share": {
+            "type": "choice",
+            "role": "share",
+            "text": "教えてくれたこと、公開してもいいか？",
+            "choices": [
+                {"id": "yes", "label": "公開していい"},
+                {"id": "no", "label": "公開しなくていい"},
+                {"id": "later", "label": "あとで決める"}
+            ],
+            "next": "@note"
+        }
+    }
+}

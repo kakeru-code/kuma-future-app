@@ -1,0 +1,92 @@
+[
+  {
+    "schema_version": 1,
+    "id": "sample-001",
+    "created_at": "2026-10-29T17:03:29+09:00",
+    "category": "food",
+    "flow_version": "food_v1",
+    "topic": {"value": "太平燕", "source": "free_text"},
+    "answers": [
+      {"node_id": "food_q2a", "role": "connection", "question": "どこで食べたことがあるんだ？", "type": "choice", "value": "school_lunch", "label": "給食"},
+      {"node_id": "food_q3a", "role": "feeling", "question": "好きな食べ物なのか？", "type": "choice", "value": "like", "label": "好き"},
+      {"node_id": "food_q3b", "role": "feeling_reason", "question": "どういうところにそう思ったんだ？", "type": "free_text", "value": "給食で友達とおかわりしたのが楽しかった"}
+    ],
+    "feeling": "like",
+    "respondent": {"age_group": "elementary", "area": "kumamoto_city"},
+    "share_permission": "yes",
+    "summary": null,
+    "tags": []
+  },
+  {
+    "schema_version": 1,
+    "id": "sample-002",
+    "created_at": "2026-10-28T16:20:00+09:00",
+    "category": "food",
+    "flow_version": "food_v1",
+    "topic": {"value": "からし蓮根", "source": "free_text"},
+    "answers": [
+      {"node_id": "food_q2a", "role": "connection", "question": "どこで食べたことがあるんだ？", "type": "choice", "value": "house", "label": "家"},
+      {"node_id": "food_q3a", "role": "feeling", "question": "好きな食べ物なのか？", "type": "choice", "value": "dislike", "label": "苦手"},
+      {"node_id": "food_q3b", "role": "feeling_reason", "question": "どういうところにそう思ったんだ？", "type": "free_text", "value": "からしがつーんとする"}
+    ],
+    "feeling": "dislike",
+    "respondent": {"age_group": "junior_high", "area": "south"},
+    "share_permission": "yes",
+    "summary": null,
+    "tags": []
+  },
+  {
+    "schema_version": 1,
+    "id": "sample-003",
+    "created_at": "2026-10-27T10:05:00+09:00",
+    "category": "place",
+    "flow_version": "place_v1",
+    "topic": {"value": "草千里", "source": "free_text"},
+    "answers": [
+      {"node_id": "place_q2a", "role": "connection", "question": "そこには行ったことがあるか？", "type": "choice", "value": "few_times", "label": "何回か行った"},
+      {"node_id": "place_q3a", "role": "feeling", "question": "好きな場所なのか？", "type": "choice", "value": "like", "label": "好き"},
+      {"node_id": "place_q3b", "role": "feeling_reason", "question": "どういうところにそう思ったんだ？", "type": "free_text", "value": "冬は風がとても冷たいけど、景色が広い"}
+    ],
+    "feeling": "like",
+    "respondent": {"age_group": "junior_high", "area": "aso"},
+    "share_permission": "yes",
+    "summary": null,
+    "tags": []
+  },
+  {
+    "schema_version": 1,
+    "id": "sample-004",
+    "created_at": "2026-10-26T15:40:00+09:00",
+    "category": "place",
+    "flow_version": "place_v1",
+    "topic": {"value": "熊本城", "source": "free_text"},
+    "answers": [
+      {"node_id": "place_q2a", "role": "connection", "question": "そこには行ったことがあるか？", "type": "choice", "value": "often", "label": "よく行く"},
+      {"node_id": "place_q3a", "role": "feeling", "question": "好きな場所なのか？", "type": "choice", "value": "like", "label": "好き"},
+      {"node_id": "place_q3b", "role": "feeling_reason", "question": "どういうところにそう思ったんだ？", "type": "free_text", "value": "石垣がかっこいい。直っていくところを見るのが楽しみ"}
+    ],
+    "feeling": "like",
+    "respondent": {"age_group": "elementary", "area": "kumamoto_city"},
+    "share_permission": "yes",
+    "summary": null,
+    "tags": []
+  },
+  {
+    "schema_version": 1,
+    "id": "sample-005",
+    "created_at": "2026-10-25T19:10:00+09:00",
+    "category": "daily",
+    "flow_version": "daily_v1",
+    "topic": {"value": "通学や交通", "source": "choice"},
+    "answers": [
+      {"node_id": "daily_q1b", "role": "connection_detail", "question": "それってどんなことなんだ？", "type": "free_text", "value": "バスの本数が少なくて、少し不便"},
+      {"node_id": "daily_q2", "role": "connection", "question": "どのくらい関わってるんだ？", "type": "choice", "value": "every_day", "label": "毎日"},
+      {"node_id": "daily_q3a", "role": "feeling", "question": "どう思う？", "type": "choice", "value": "dislike", "label": "苦手"}
+    ],
+    "feeling": "dislike",
+    "respondent": {"age_group": "adult", "area": "south"},
+    "share_permission": "yes",
+    "summary": null,
+    "tags": []
+  }
+]

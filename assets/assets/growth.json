@@ -1,0 +1,38 @@
+{
+    "levels": [
+        {"level": 1, "min": 0, "name": "生まれたて"},
+        {"level": 2, "min": 5, "name": "熊本みならい"},
+        {"level": 3, "min": 15, "name": "熊本ファン"},
+        {"level": 4, "min": 30, "name": "熊本通"},
+        {"level": 5, "min": 60, "name": "熊本はかせ"}
+    ],
+
+    "titles": [
+        {"id": "first_step", "name": "はじめの一歩", "description": "はじめてノートにのせた",
+         "hint": "まずは 1 つ、教えてみよう", "condition": {"type": "records", "min": 1}},
+        {"id": "note_apprentice", "name": "熊本ノート見習い", "description": "ノートが 3 ページになった",
+         "hint": "ノートを 3 ページにしよう", "condition": {"type": "records", "min": 3}},
+        {"id": "note_master", "name": "熊本ノート名人", "description": "ノートが 10 ページになった",
+         "hint": "ノートを 10 ページにしよう", "condition": {"type": "records", "min": 10}},
+        {"id": "gourmet", "name": "熊本グルメ探検家", "description": "ちがう食べ物を 5 種類教えた",
+         "hint": "いろいろな食べ物を教えてみよう", "condition": {"type": "topics", "category": "food", "min": 5}},
+        {"id": "lunch_master", "name": "給食マスター", "description": "給食で食べたものを 3 回教えた",
+         "hint": "給食のことを、たくさん教えると…？", "condition": {"type": "answer", "nodes": ["food_where"], "values": ["school_lunch"], "min": 3}},
+        {"id": "home_taste", "name": "家の味はかせ", "description": "家で食べたものを 2 回教えた",
+         "hint": "家で食べるもののことを教えると…？", "condition": {"type": "answer", "nodes": ["food_where"], "values": ["home"], "min": 2}},
+        {"id": "festival", "name": "お祭り名人", "description": "お祭りやイベントで食べたものを教えた",
+         "hint": "お祭りで食べたものはあるかな？", "condition": {"type": "answer", "nodes": ["food_where"], "values": ["festival"], "min": 1}},
+        {"id": "love_squad", "name": "大好き伝え隊", "description": "「大好き」を 3 回教えた",
+         "hint": "大好きな食べ物を教えると…？", "condition": {"type": "answer", "nodes": ["food_like"], "values": ["love"], "min": 3}},
+        {"id": "honest", "name": "正直レポーター", "description": "「苦手」も正直に教えた",
+         "hint": "好きじゃないものも、教えていいんだぜ", "condition": {"type": "answer", "nodes": ["food_like"], "values": ["dislike"], "min": 1}},
+        {"id": "food_reporter", "name": "食レポ名人", "description": "自分の言葉で 3 回教えた",
+         "hint": "自分の言葉で書いてみると…？", "condition": {"type": "free_text", "min": 3}},
+        {"id": "kumamoto_only", "name": "熊本ならでは発見者", "description": "熊本の外の人は知らないと思うものを教えた",
+         "hint": "熊本にしかないものって、なんだろう？", "condition": {"type": "answer", "nodes": ["food_known", "food_never_known"], "values": ["unknown"], "min": 1}},
+        {"id": "future_reporter", "name": "未来の熊本記者", "description": "前とくらべて、どう変わったかを教えた",
+         "hint": "昔とくらべる質問に答えると…？", "condition": {"type": "answer", "nodes": ["food_compare"], "min": 1}},
+        {"id": "steady", "name": "コツコツ名人", "description": "3 日、教えに来てくれた",
+         "hint": "ちがう日に、また来てくれると…？", "condition": {"type": "days", "min": 3}}
+    ]
+}

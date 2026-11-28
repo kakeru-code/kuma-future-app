@@ -1,0 +1,149 @@
+{
+    "flow_id": "common",
+    "label": "共通",
+    "start_first": "common_hello",
+    "start_return": "common_welcome_back",
+    "nodes": {
+        "common_hello": {
+            "type": "message",
+            "face": "happy",
+            "text": "よう！俺はミラくまっていうんだ！生まれたばかりのAIロボットだから、熊本について、たくさん教えてくれよな！",
+            "next": "common_age"
+        },
+        "common_age": {
+            "type": "choice",
+            "role": "profile",
+            "profile_key": "age_group",
+            "text": "きみのことを少しだけ教えてくれ！どのくらいの年だ？",
+            "reactions": [
+                "教えてくれてありがとな！"
+            ],
+            "next": "common_relation",
+            "choices": [
+                {
+                    "id": "elementary",
+                    "label": "小学生"
+                },
+                {
+                    "id": "junior_high",
+                    "label": "中学生"
+                },
+                {
+                    "id": "high_school",
+                    "label": "高校生"
+                },
+                {
+                    "id": "adult",
+                    "label": "大人"
+                },
+                {
+                    "id": "secret",
+                    "label": "ひみつ"
+                }
+            ]
+        },
+        "common_relation": {
+            "type": "choice",
+            "role": "profile",
+            "profile_key": "relation",
+            "text": "熊本とは、どんな関わりなんだ？",
+            "next": "common_area",
+            "reactions": [
+                "わかったぜ！"
+            ],
+            "choices": [
+                {
+                    "id": "live",
+                    "label": "住んでいる"
+                },
+                {
+                    "id": "lived",
+                    "label": "住んでいた"
+                },
+                {
+                    "id": "come",
+                    "label": "よく行く"
+                },
+                {
+                    "id": "secret",
+                    "label": "ひみつ"
+                }
+            ]
+        },
+        "common_area": {
+            "type": "choice",
+            "role": "profile",
+            "profile_key": "area",
+            "text": "どこら辺に住んでいるんだ？",
+            "next": "common_char_name",
+            "choices": [
+                {
+                    "id": "kumamoto_city",
+                    "label": "熊本市"
+                },
+                {
+                    "id": "north",
+                    "label": "県北"
+                },
+                {
+                    "id": "central",
+                    "label": "県央"
+                },
+                {
+                    "id": "aso",
+                    "label": "阿蘇"
+                },
+                {
+                    "id": "south",
+                    "label": "県南"
+                },
+                {
+                    "id": "amakusa",
+                    "label": "天草"
+                },
+                {
+                    "id": "outside",
+                    "label": "熊本県外"
+                },
+                {
+                    "id": "secret",
+                    "label": "ひみつ"
+                }
+            ]
+        },
+        "common_char_name": {
+            "type": "free_text",
+            "role": "char_name",
+            "text": "最後に、おれにあだ名をつけてくれ！",
+            "free_text_hint": "例：ミラちゃん（8 文字まで）",
+            "pass_label": "ミラクマのままでいい",
+            "reactions": [
+                "「{answer}」か！気に入ったぜ！"
+            ],
+            "next": "common_thanks"
+        },
+        "common_thanks": {
+            "type": "message",
+            "text": "教えてくれてありがとな！これからよろしくな！",
+            "next": "common_category"
+        },
+        "common_welcome_back": {
+            "type": "message",
+            "face": "happy",
+            "text": "また来てくれたんだな！うれしいぜ！",
+            "next": "common_category"
+        },
+        "common_category": {
+            "type": "choice",
+            "role": "category",
+            "text": "今日はどんなことを教えてくれるんだ？",
+            "choices": [
+                {
+                    "id": "food",
+                    "label": "食べ物",
+                    "next": "food_topic"
+                }
+            ]
+        }
+    }
+}
