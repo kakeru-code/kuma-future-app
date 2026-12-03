@@ -34,5 +34,35 @@
          "hint": "昔とくらべる質問に答えると…？", "condition": {"type": "answer", "nodes": ["food_compare"], "min": 1}},
         {"id": "steady", "name": "コツコツ名人", "description": "3 日、教えに来てくれた",
          "hint": "ちがう日に、また来てくれると…？", "condition": {"type": "days", "min": 3}}
-    ]
+    ],
+
+    "items": [
+        {"id": "cap", "name": "赤いぼうし", "slot": "head", "unlock": {"title": "first_step"}},
+        {"id": "ribbon", "name": "リボン", "slot": "head", "unlock": {"title": "note_apprentice"}},
+        {"id": "chef_hat", "name": "コック帽", "slot": "head", "unlock": {"title": "gourmet"}},
+        {"id": "crown", "name": "王冠", "slot": "head", "unlock": {"level": 3}},
+        {"id": "glasses", "name": "メガネ", "slot": "face", "unlock": {"title": "food_reporter"}},
+        {"id": "bow_tie", "name": "ちょうネクタイ", "slot": "neck", "unlock": {"title": "love_squad"}},
+        {"id": "scarf", "name": "マフラー", "slot": "neck", "unlock": {"title": "steady"}}
+    ],
+
+    "costumes": {
+        "category": "food",
+        "min_records": 5,
+        "node": "food_where",
+        "list": [
+            {"id": "lunch_duty", "name": "給食当番", "value": "school_lunch", "head": true,
+             "hint": "給食で食べたものを、いちばん多く教えると…？",
+             "message": "給食のこと、たくさん教えてくれたから、給食当番になったぜ！"},
+            {"id": "apron", "name": "エプロン", "value": "home",
+             "hint": "家で食べたものを、いちばん多く教えると…？",
+             "message": "家の味を教わって、料理したくなったぜ！エプロンをつけたぞ！"},
+            {"id": "happi", "name": "はっぴ", "value": "festival", "head": true,
+             "hint": "お祭りで食べたものを、いちばん多く教えると…？",
+             "message": "お祭り気分だぜ！はっぴを着たぞ、わっしょい！"},
+            {"id": "chef", "name": "コックさん", "value": "store",
+             "hint": "お店で食べたものを、いちばん多く教えると…？",
+             "message": "熊本の味を研究したくなって、コックさんになったぜ！"}
+        ]
+    }
 }
