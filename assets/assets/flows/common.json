@@ -1,148 +1,120 @@
 {
     "flow_id": "common",
     "label": "共通",
+    "version": 1,
     "start_first": "common_hello",
     "start_return": "common_welcome_back",
+
+    "stages": [
+        {
+            "min_records": 0,
+            "skip_roles": ["feeling", "feeling_reason", "break", "comment"],
+            "after": {
+                "text": "教えてくれたおかげで、おれ、ちょっと成長したぜ！\n最後に一言、自由にメモできるようになったぞ。もう1つ教えてくれるか？",
+                "button": "やってみる"
+            }
+        },
+        {
+            "min_records": 1,
+            "skip_roles": ["feeling", "feeling_reason", "break"],
+            "after": {
+                "text": "一言メモ、うれしかったぜ！\nこれからは、好きかどうかや、俺が気になったことを聞いていくな！",
+                "button": "もう一度教える"
+            }
+        },
+        {
+            "min_records": 2,
+            "skip_roles": []
+        }
+    ],
+
     "nodes": {
+
         "common_hello": {
             "type": "message",
             "face": "happy",
-            "text": "よう！俺はミラくまっていうんだ！生まれたばかりのAIロボットだから、熊本について、たくさん教えてくれよな！",
+            "text": "よう！おれはミラクマ！未来の熊本から来たロボットだ！今の熊本のこと、たくさん教えてくれよな！",
             "next": "common_age"
         },
+
         "common_age": {
             "type": "choice",
             "role": "profile",
             "profile_key": "age_group",
-            "text": "きみのことを少しだけ教えてくれ！どのくらいの年だ？",
-            "reactions": [
-                "教えてくれてありがとな！"
-            ],
-            "next": "common_relation",
+            "text": "まずは、きみのことを少しだけ教えてくれ！どのくらいの年だ？",
             "choices": [
-                {
-                    "id": "elementary",
-                    "label": "小学生"
-                },
-                {
-                    "id": "junior_high",
-                    "label": "中学生"
-                },
-                {
-                    "id": "high_school",
-                    "label": "高校生"
-                },
-                {
-                    "id": "adult",
-                    "label": "大人"
-                },
-                {
-                    "id": "secret",
-                    "label": "ひみつ"
-                }
-            ]
+                {"id": "elementary", "label": "小学生"},
+                {"id": "junior_high", "label": "中学生"},
+                {"id": "high_school", "label": "高校生"},
+                {"id": "adult", "label": "大人"},
+                {"id": "secret", "label": "ひみつ"}
+            ],
+            "next": "common_relation"
         },
+
         "common_relation": {
             "type": "choice",
             "role": "profile",
             "profile_key": "relation",
-            "text": "熊本とは、どんな関わりなんだ？",
-            "next": "common_area",
-            "reactions": [
-                "わかったぜ！"
-            ],
+            "text": "熊本とは、どんなかかわりなんだ？",
             "choices": [
-                {
-                    "id": "live",
-                    "label": "住んでいる"
-                },
-                {
-                    "id": "lived",
-                    "label": "住んでいた"
-                },
-                {
-                    "id": "come",
-                    "label": "よく行く"
-                },
-                {
-                    "id": "secret",
-                    "label": "ひみつ"
-                }
-            ]
+                {"id": "live", "label": "住んでいる"},
+                {"id": "lived", "label": "前に住んでいた"},
+                {"id": "visit", "label": "よく行く"},
+                {"id": "other", "label": "その他"},
+                {"id": "secret", "label": "ひみつ"}
+            ],
+            "next": "common_area"
         },
+
         "common_area": {
             "type": "choice",
             "role": "profile",
             "profile_key": "area",
-            "text": "どこら辺に住んでいるんだ？",
-            "next": "common_char_name",
+            "text": "熊本だと、どのあたりだ？",
             "choices": [
-                {
-                    "id": "kumamoto_city",
-                    "label": "熊本市"
-                },
-                {
-                    "id": "north",
-                    "label": "県北"
-                },
-                {
-                    "id": "central",
-                    "label": "県央"
-                },
-                {
-                    "id": "aso",
-                    "label": "阿蘇"
-                },
-                {
-                    "id": "south",
-                    "label": "県南"
-                },
-                {
-                    "id": "amakusa",
-                    "label": "天草"
-                },
-                {
-                    "id": "outside",
-                    "label": "熊本県外"
-                },
-                {
-                    "id": "secret",
-                    "label": "ひみつ"
-                }
-            ]
+                {"id": "kumamoto_city", "label": "熊本市"},
+                {"id": "north", "label": "県北"},
+                {"id": "central", "label": "県央"},
+                {"id": "aso", "label": "阿蘇"},
+                {"id": "south", "label": "県南"},
+                {"id": "amakusa", "label": "天草"},
+                {"id": "outside", "label": "熊本県外"},
+                {"id": "secret", "label": "ひみつ"}
+            ],
+            "next": "common_char_name"
         },
+
         "common_char_name": {
             "type": "free_text",
             "role": "char_name",
             "text": "最後に、おれにあだ名をつけてくれ！",
             "free_text_hint": "例：ミラちゃん（8 文字まで）",
             "pass_label": "ミラクマのままでいい",
-            "reactions": [
-                "「{answer}」か！気に入ったぜ！"
-            ],
-            "next": "common_thanks"
+            "reactions": ["「{answer}」か！気に入ったぜ！", "「{answer}」…いい名前だな！ありがとな！"],
+            "next": "common_profile_thanks"
         },
-        "common_thanks": {
+
+        "common_profile_thanks": {
             "type": "message",
-            "text": "教えてくれてありがとな！これからよろしくな！",
+            "face": "happy",
+            "text": "教えてくれてありがとな！これから{char_name}として、よろしくな！",
             "next": "common_category"
         },
+
         "common_welcome_back": {
             "type": "message",
             "face": "happy",
-            "text": "また来てくれたんだな！うれしいぜ！",
+            "text": "{char_name}に、また会いに来てくれたんだな！うれしいぜ！",
             "next": "common_category"
         },
+
         "common_category": {
             "type": "choice",
             "role": "category",
             "text": "今日はどんなことを教えてくれるんだ？",
             "choices": [
-                {
-                    "id": "food",
-                    "label": "食べ物",
-                    "next": "food_topic"
-                }
+                {"id": "food", "label": "食べ物", "next": "food_topic"}
             ]
         }
     }

@@ -168,7 +168,7 @@
             "text": "ありがとな！もっと教えてくれるか？",
             "choices": [
                 {"id": "more", "label": "もっと教える", "reactions": ["やったぜ！"], "next": "food_detail_1"},
-                {"id": "stop", "label": "ここまでにする", "reactions": ["わかったぜ！"], "next": "food_share"}
+                {"id": "stop", "label": "ここまでにする", "reactions": ["わかったぜ！"], "next": "food_comment"}
             ]
         },
 
@@ -304,7 +304,7 @@
                 {"id": "unknown", "label": "知らないと思う", "reactions": ["熊本ならではなんだな！"]},
                 {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
             ],
-            "next": "food_share"
+            "next": "food_comment"
         },
 
         "food_recommend": {
@@ -314,7 +314,7 @@
             "note_label": "おすすめのひとこと",
             "pass_label": "パス",
             "reactions": ["「{answer}」…いいすすめ方だな！", "「{answer}」か！食べたくなってきたぜ！"],
-            "next": "food_share"
+            "next": "food_comment"
         },
 
         "food_never_from": {
@@ -371,6 +371,17 @@
                 {"id": "unknown", "label": "知らないと思う", "reactions": ["熊本ならではなんだな！"]},
                 {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
             ],
+            "next": "food_comment"
+        },
+
+        "food_comment": {
+            "type": "free_text",
+            "role": "comment",
+            "text": "最後に、{topic}について、一言自由にメモしてくれ！",
+            "note_label": "最後の一言",
+            "free_text_hint": "例：寒い日に食べるとあったまる",
+            "pass_label": "一言はパス",
+            "reactions": ["「{answer}」…しっかりメモしたぜ！", "「{answer}」か！いい一言だな！"],
             "next": "food_share"
         },
 
