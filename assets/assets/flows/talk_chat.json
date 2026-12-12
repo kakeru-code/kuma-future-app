@@ -1,0 +1,43 @@
+{
+    "flow_id": "chat",
+    "label": "雑談",
+    "version": 1,
+    "start": "chat_hello",
+
+    "nodes": {
+        "chat_hello": {
+            "type": "message",
+            "face": "happy",
+            "text": "雑談か！いいな！\n話すのも楽しいよな！",
+            "next": "chat_memory"
+        },
+
+        "chat_memory": {
+            "type": "choice",
+            "only_if": "last_topic",
+            "face": "thinking",
+            "text": "この前教えてくれた「{last_topic}」、覚えてるぜ！\nあれから、{last_topic}のこと、思い出したりするか？",
+            "choices": [
+                {"id": "often", "label": "よく思い出す", "reactions": ["そうか！お前にとって、大事なものなんだな！"]},
+                {"id": "sometimes", "label": "たまに", "reactions": ["たまにでも思い出すって、いいことだぜ！"]},
+                {"id": "not_much", "label": "あんまり", "reactions": ["そっか！じゃあ、おれが代わりに覚えておくぜ！"]}
+            ],
+            "next": "chat_name"
+        },
+
+        "chat_name": {
+            "type": "message",
+            "only_if": "nickname",
+            "face": "happy",
+            "text": "そういえば、お前がつけてくれた「{char_name}」って名前、結構気に入ってるぜ！",
+            "next": "chat_bye"
+        },
+
+        "chat_bye": {
+            "type": "message",
+            "face": "happy",
+            "text": "話せて楽しかったぜ！\nまた熊本のこと、教えてくれよな！",
+            "next": "@end"
+        }
+    }
+}

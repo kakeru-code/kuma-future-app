@@ -112,9 +112,12 @@
         "common_category": {
             "type": "choice",
             "role": "category",
-            "text": "今日はどんなことを教えてくれるんだ？",
+            "text": "どんなことを教えてくれるんだ？",
             "choices": [
-                {"id": "food", "label": "食べ物", "next": "food_topic"}
+                {"id": "food", "label": "食べ物", "next": "food_topic"},
+                {"id": "culture", "label": "文化", "next": "culture_topic"},
+                {"id": "place", "label": "観光・場所", "next": "place_topic"}
+
             ]
         }
     }

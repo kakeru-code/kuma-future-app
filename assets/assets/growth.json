@@ -20,13 +20,16 @@
          "hint": "給食のことを、たくさん教えると…？", "condition": {"type": "answer", "nodes": ["food_where"], "values": ["school_lunch"], "min": 3}},
         {"id": "home_taste", "name": "家の味はかせ", "description": "家で食べたものを 2 回教えた",
          "hint": "家で食べるもののことを教えると…？", "condition": {"type": "answer", "nodes": ["food_where"], "values": ["home"], "min": 2}},
-        {"id": "festival", "name": "お祭り名人", "description": "お祭りやイベントで食べたものを教えた",
-         "hint": "お祭りで食べたものはあるかな？", "condition": {"type": "answer", "nodes": ["food_where"], "values": ["festival"], "min": 1}},
         {"id": "love_squad", "name": "大好き伝え隊", "description": "「大好き」を 3 回教えた",
          "hint": "大好きな食べ物を教えると…？", "condition": {"type": "answer", "nodes": ["food_like"], "values": ["love"], "min": 3}},
         {"id": "honest", "name": "正直レポーター", "description": "「苦手」も正直に教えた",
          "hint": "好きじゃないものも、教えていいんだぜ", "condition": {"type": "answer", "nodes": ["food_like"], "values": ["dislike"], "min": 1}},
-        {"id": "food_reporter", "name": "食レポ名人", "description": "自分の言葉で 3 回教えた",
+
+        {"id": "culture_storyteller", "name": "文化の語り部", "description": "熊本の文化を 3 回教えた",
+         "hint": "文化をミラクマに教えよう", "condition": {"type": "topics", "category": "culture", "min": 3}},
+
+
+        {"id": "communicator", "name": "伝え上手", "description": "自分の言葉で 3 回教えた",
          "hint": "自分の言葉で書いてみると…？", "condition": {"type": "free_text", "min": 3}},
         {"id": "kumamoto_only", "name": "熊本ならでは発見者", "description": "熊本の外の人は知らないと思うものを教えた",
          "hint": "熊本にしかないものって、なんだろう？", "condition": {"type": "answer", "nodes": ["food_known", "food_never_known"], "values": ["unknown"], "min": 1}},

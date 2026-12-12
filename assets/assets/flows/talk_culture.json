@@ -1,0 +1,191 @@
+{
+    "flow_id": "culture",
+    "label": "文化",
+    "version": 1,
+    "start": "culture_topic",
+    "nodes": {
+
+        "culture_topic": {
+            "type": "free_text",
+            "role": "topic",
+            "text": "どんな熊本の文化を教えてくれるんだ？\nお祭り、方言、昔からの遊びや工芸…なんでもいいぜ！",
+            "free_text_hint": "例：藤崎宮の秋季例大祭、肥後てまり、あとぜき",
+            "note_label": "文化の名前",
+            "reactions": ["{topic}か！どんなものか気になるぜ！", "{topic}っていうんだな！教えてくれてありがとな！"],
+            "next": "culture_kind"
+        },
+
+        "culture_kind": {
+            "type": "choice",
+            "role": "connection",
+            "text": "{topic}は、どんな種類の文化だ？",
+            "note_label": "種類",
+            "choices": [
+                {"id": "festival", "label": "お祭り・行事"},
+                {"id": "words", "label": "言葉・方言"},
+                {"id": "craft", "label": "工芸・ものづくり"},
+                {"id": "performance", "label": "歌・おどり・芸能"},
+                {"id": "play", "label": "遊び・スポーツ"},
+                {"id": "other", "label": "その他", "free_text": true, "free_text_prompt": "どんな種類なんだ？",
+                 "reactions": ["「{answer}」なんだな！"]}
+            ],
+            "reactions": ["{choice}なんだな！"],
+            "next": "culture_how"
+        },
+
+        "culture_how": {
+            "type": "choice",
+            "role": "connection",
+            "text": "{topic}のこと、どうやって知ったんだ？",
+            "note_label": "どうやって知ったか",
+            "choices": [
+                {"id": "family", "label": "家族から", "reactions": ["家族から教わったんだな！"]},
+                {"id": "school", "label": "学校で", "reactions": ["学校で知ったんだな！"]},
+                {"id": "joined", "label": "自分で参加した・やってみた", "reactions": ["自分でやってみたのか！すごいぜ！"]},
+                {"id": "media", "label": "テレビ・ネット", "reactions": ["テレビやネットで知ったんだな！"]},
+                {"id": "other", "label": "その他", "free_text": true, "free_text_prompt": "どうやって知ったんだ？",
+                 "reactions": ["「{answer}」で知ったんだな！"]}
+            ],
+            "next": "culture_last"
+        },
+
+        "culture_last": {
+            "type": "choice",
+            "role": "connection_detail",
+            "text": "最後に{topic}にふれたのは、いつごろだ？",
+            "note_label": "最後にふれたのは",
+            "choices": [
+                {"id": "this_month", "label": "今月", "reactions": ["最近なんだな！"]},
+                {"id": "this_year", "label": "今年", "reactions": ["今年ふれたんだな！"]},
+                {"id": "before", "label": "もっと前", "reactions": ["けっこう前なんだな！"]},
+                {"id": "never", "label": "まだない", "face": "surprised",
+                 "reactions": ["まだないのか！それでも教えてくれるなんて、うれしいぜ！"]}
+            ],
+            "next": "culture_like"
+        },
+
+        "culture_like": {
+            "type": "choice",
+            "role": "feeling",
+            "text": "{topic}、好きか？",
+            "note_label": "好きか",
+            "choices": [
+                {"id": "love", "label": "大好き", "reactions": ["大好きなのか！おれも見てみたいぜ！"]},
+                {"id": "like", "label": "好き", "reactions": ["好きなんだな！"]},
+                {"id": "normal", "label": "ふつう", "reactions": ["ふつうなんだな！"]},
+                {"id": "dislike", "label": "苦手", "face": "normal",
+                 "reactions": ["苦手なんだな。教えてくれてありがとな！"], "next": "culture_bad"},
+                {"id": "unsure", "label": "よくわからない",
+                 "reactions": ["そっか、わからないんだな！"], "next": "culture_break"}
+            ],
+            "next": "culture_good"
+        },
+
+        "culture_good": {
+            "type": "choice",
+            "role": "feeling_reason",
+            "text": "いちばんいいところはどこだ？",
+            "note_label": "いいところ",
+            "choices": [
+                {"id": "fun", "label": "楽しい"},
+                {"id": "beautiful", "label": "きれい・かっこいい"},
+                {"id": "history", "label": "歴史がある", "reactions": ["昔から続いているって、すごいよな！"]},
+                {"id": "people", "label": "人とのつながり", "reactions": ["人がつながるって、いいな！"]},
+                {"id": "memory", "label": "思い出", "reactions": ["思い出があるんだな！いいな！"]},
+                {"id": "other", "label": "その他", "free_text": true, "free_text_prompt": "どんなところがいいんだ？",
+                 "reactions": ["「{answer}」がいいんだな！メモしておくぜ！"]}
+            ],
+            "reactions": ["{choice}がいいんだな！メモしておくぜ！"],
+            "next": "culture_break"
+        },
+
+        "culture_bad": {
+            "type": "choice",
+            "role": "feeling_reason",
+            "text": "どこが苦手なんだ？",
+            "note_label": "苦手なところ",
+            "reaction_face": "normal",
+            "choices": [
+                {"id": "hard", "label": "むずかしい"},
+                {"id": "tiring", "label": "大変・つかれる"},
+                {"id": "unfamiliar", "label": "よく知らない"},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
+            ],
+            "reactions": ["「{choice}」なんだな。そういう声も大事だぜ！"],
+            "next": "culture_break"
+        },
+
+        "culture_break": {
+            "type": "choice",
+            "role": "break",
+            "text": "ありがとな！もっと教えてくれるか？",
+            "choices": [
+                {"id": "more", "label": "もっと教える", "reactions": ["やったぜ！"], "next": "culture_future"},
+                {"id": "stop", "label": "ここまでにする", "reactions": ["わかったぜ！"], "next": "culture_comment"}
+            ]
+        },
+
+        "culture_future": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "{topic}、これからも残ってほしいか？",
+            "note_label": "これからも残ってほしいか",
+            "choices": [
+                {"id": "keep", "label": "残ってほしい", "reactions": ["おれも、未来に残したいぜ！"]},
+                {"id": "change", "label": "形が変わってもいい", "reactions": ["時代に合わせて変わっていくのも、文化だよな！"]},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、むずかしい質問だったな！"]}
+            ],
+            "next": "culture_who"
+        },
+
+        "culture_who": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "{topic}のこと、だれに教えたい？",
+            "note_label": "伝えたい相手",
+            "choices": [
+                {"id": "friends", "label": "友達"},
+                {"id": "younger", "label": "年下の子"},
+                {"id": "outside", "label": "熊本の外の人"},
+                {"id": "foreign", "label": "外国の人"},
+                {"id": "future", "label": "未来の人", "reactions": ["未来の人か！おれが届けるぜ！"]}
+            ],
+            "reactions": ["{choice}に伝えたいんだな！"],
+            "next": "culture_recommend"
+        },
+
+        "culture_recommend": {
+            "type": "free_text",
+            "role": "deep_dive",
+            "text": "はじめての人に{topic}を説明するなら、ひとことでなんて言う？",
+            "free_text_hint": "例：町じゅうがにぎやかになるお祭り",
+            "note_label": "ひとことで説明すると",
+            "pass_label": "パス",
+            "reactions": ["「{answer}」…分かりやすいな！", "「{answer}」か！見てみたくなったぜ！"],
+            "next": "culture_comment"
+        },
+
+        "culture_comment": {
+            "type": "free_text",
+            "role": "comment",
+            "text": "最後に、{topic}について、一言自由にメモしてくれ！",
+            "note_label": "最後の一言",
+            "free_text_hint": "例：太鼓の音を聞くとわくわくする",
+            "pass_label": "一言はパス",
+            "reactions": ["「{answer}」…しっかりメモしたぜ！", "「{answer}」か！いい一言だな！"],
+            "next": "culture_share"
+        },
+
+        "culture_share": {
+            "type": "choice",
+            "role": "share",
+            "text": "教えてくれたこと、公開してもいいか？",
+            "choices": [
+                {"id": "yes", "label": "公開していい"},
+                {"id": "no", "label": "公開しなくていい"},
+                {"id": "later", "label": "あとで決める"}
+            ],
+            "next": "@note"
+        }
+    }
+}

@@ -1,0 +1,209 @@
+{
+    "flow_id": "place",
+    "label": "観光・場所",
+    "version": 1,
+    "start": "place_topic",
+    "nodes": {
+
+        "place_topic": {
+            "type": "free_text",
+            "role": "topic",
+            "text": "熊本の、どこの場所を教えてくれるんだ？\nみんなが知っている場所だとうれしいぜ！（家や学校の場所はナイショでな）",
+            "free_text_hint": "例：水前寺公園、上通、草千里",
+            "note_label": "場所の名前",
+            "reactions": ["{topic}か！行ってみたいぜ！", "{topic}っていうんだな！どんなところか気になるぜ！"],
+            "next": "place_kind"
+        },
+
+        "place_kind": {
+            "type": "choice",
+            "role": "connection",
+            "text": "{topic}は、どんな場所だ？",
+            "note_label": "どんな場所か",
+            "choices": [
+                {"id": "nature", "label": "公園・自然"},
+                {"id": "shops", "label": "お店・商店街"},
+                {"id": "sightseeing", "label": "観光地・名所"},
+                {"id": "play", "label": "遊ぶところ・スポーツ"},
+                {"id": "shrine", "label": "お寺・神社"},
+                {"id": "other", "label": "その他", "free_text": true, "free_text_prompt": "どんな場所なんだ？",
+                 "reactions": ["「{answer}」なんだな！"]}
+            ],
+            "reactions": ["{choice}なんだな！"],
+            "next": "place_last"
+        },
+
+        "place_last": {
+            "type": "choice",
+            "role": "connection",
+            "text": "最後に{topic}に行ったのは、いつごろだ？",
+            "note_label": "最後に行ったのは",
+            "choices": [
+                {"id": "this_week", "label": "今週", "reactions": ["今週行ったのか！まだよく覚えてそうだな！"]},
+                {"id": "this_month", "label": "今月", "reactions": ["今月行ったんだな！"]},
+                {"id": "this_year", "label": "今年", "reactions": ["今年行ったんだな！"]},
+                {"id": "before", "label": "もっと前", "reactions": ["けっこう前なんだな！"]},
+                {"id": "never", "label": "行ったことない", "face": "surprised",
+                 "reactions": ["行ったことないのか！それでも教えてくれるなんて、うれしいぜ！"], "next": "place_like"}
+            ],
+            "next": "place_who"
+        },
+
+        "place_who": {
+            "type": "choice",
+            "role": "connection_detail",
+            "text": "だれと行ったんだ？",
+            "note_label": "だれと行ったか",
+            "choices": [
+                {"id": "family", "label": "家族"},
+                {"id": "friends", "label": "友達"},
+                {"id": "school", "label": "学校で", "reactions": ["学校で行ったんだな！遠足か？"]},
+                {"id": "alone", "label": "ひとりで", "reactions": ["ひとりで行ったんだな！"]}
+            ],
+            "reactions": ["{choice}と行ったんだな！"],
+            "next": "place_do"
+        },
+
+        "place_do": {
+            "type": "choice",
+            "role": "connection_detail",
+            "text": "{topic}で、何をしたんだ？",
+            "note_label": "何をしたか",
+            "choices": [
+                {"id": "play", "label": "遊んだ", "reactions": ["遊んだのか！楽しそうだな！"]},
+                {"id": "shopping", "label": "買い物・食事", "reactions": ["買い物や食事か！いいな！"]},
+                {"id": "sightseeing", "label": "見学・観光", "reactions": ["見学したんだな！"]},
+                {"id": "walk", "label": "散歩・通りかかった", "reactions": ["ふらっと行くのもいいよな！"]},
+                {"id": "other", "label": "その他", "free_text": true, "free_text_prompt": "何をしたんだ？",
+                 "reactions": ["「{answer}」をしたんだな！"]}
+            ],
+            "next": "place_like"
+        },
+
+        "place_like": {
+            "type": "choice",
+            "role": "feeling",
+            "text": "{topic}、好きか？",
+            "note_label": "好きか",
+            "choices": [
+                {"id": "love", "label": "大好き", "reactions": ["大好きなのか！おれも行ってみたいぜ！"]},
+                {"id": "like", "label": "好き", "reactions": ["好きなんだな！"]},
+                {"id": "normal", "label": "ふつう", "reactions": ["ふつうなんだな！"]},
+                {"id": "dislike", "label": "苦手", "face": "normal",
+                 "reactions": ["苦手なんだな。教えてくれてありがとな！"], "next": "place_bad"},
+                {"id": "unsure", "label": "よくわからない",
+                 "reactions": ["そっか、わからないんだな！"], "next": "place_break"}
+            ],
+            "next": "place_good"
+        },
+
+        "place_good": {
+            "type": "choice",
+            "role": "feeling_reason",
+            "text": "いちばんいいところはどこだ？",
+            "note_label": "いいところ",
+            "choices": [
+                {"id": "view", "label": "景色・自然"},
+                {"id": "fun", "label": "楽しい"},
+                {"id": "lively", "label": "にぎやか"},
+                {"id": "calm", "label": "落ち着く"},
+                {"id": "memory", "label": "思い出", "reactions": ["思い出があるんだな！いいな！"]},
+                {"id": "other", "label": "その他", "free_text": true, "free_text_prompt": "どんなところがいいんだ？",
+                 "reactions": ["「{answer}」がいいんだな！メモしておくぜ！"]}
+            ],
+            "reactions": ["「{choice}」がいいんだな！メモしておくぜ！"],
+            "next": "place_break"
+        },
+
+        "place_bad": {
+            "type": "choice",
+            "role": "feeling_reason",
+            "text": "どこが苦手なんだ？",
+            "note_label": "苦手なところ",
+            "reaction_face": "normal",
+            "choices": [
+                {"id": "far", "label": "遠い"},
+                {"id": "crowded", "label": "人が多い"},
+                {"id": "boring", "label": "たいくつ"},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
+            ],
+            "reactions": ["「{choice}」なんだな。そういう声も大事だぜ！"],
+            "next": "place_break"
+        },
+
+        "place_break": {
+            "type": "choice",
+            "role": "break",
+            "text": "ありがとな！もっと教えてくれるか？",
+            "choices": [
+                {"id": "more", "label": "もっと教える", "reactions": ["やったぜ！"], "next": "place_season"},
+                {"id": "stop", "label": "ここまでにする", "reactions": ["わかったぜ！"], "next": "place_comment"}
+            ]
+        },
+
+        "place_season": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "{topic}は、いつ行くのがおすすめだ？",
+            "note_label": "おすすめの季節",
+            "choices": [
+                {"id": "spring", "label": "春"},
+                {"id": "summer", "label": "夏"},
+                {"id": "autumn", "label": "秋"},
+                {"id": "winter", "label": "冬"},
+                {"id": "anytime", "label": "いつでも", "reactions": ["いつ行ってもいいなんて、すごい場所だな！"]}
+            ],
+            "reactions": ["{choice}がおすすめなんだな！"],
+            "next": "place_change"
+        },
+
+        "place_change": {
+            "type": "choice",
+            "role": "deep_dive",
+            "text": "{topic}、前とくらべて変わったと思うか？",
+            "note_label": "前とくらべて",
+            "choices": [
+                {"id": "new", "label": "新しくなった", "reactions": ["新しくなったんだな！見てみたいぜ！"]},
+                {"id": "lively", "label": "にぎやかになった", "reactions": ["にぎやかになったのか！うれしいな！"]},
+                {"id": "quiet", "label": "さびしくなった", "face": "normal", "reactions": ["そうか…。そういう変化も、大事な記録だぜ。"]},
+                {"id": "same", "label": "変わらない", "reactions": ["変わらないのも、いいところだな！"]},
+                {"id": "unsure", "label": "わからない", "reactions": ["そっか、大丈夫だぜ！"]}
+            ],
+            "next": "place_recommend"
+        },
+
+        "place_recommend": {
+            "type": "free_text",
+            "role": "deep_dive",
+            "text": "はじめて熊本に来た人に{topic}をすすめるなら、ひとことでなんて言う？",
+            "free_text_hint": "例：水がとってもきれい",
+            "note_label": "おすすめのひとこと",
+            "pass_label": "パス",
+            "reactions": ["「{answer}」…いいすすめ方だな！", "「{answer}」か！行きたくなってきたぜ！"],
+            "next": "place_comment"
+        },
+
+        "place_comment": {
+            "type": "free_text",
+            "role": "comment",
+            "text": "最後に、{topic}について、一言自由にメモしてくれ！",
+            "note_label": "最後の一言",
+            "free_text_hint": "例：夏は水遊びができて楽しい",
+            "pass_label": "一言はパス",
+            "reactions": ["「{answer}」…しっかりメモしたぜ！", "「{answer}」か！いい一言だな！"],
+            "next": "place_share"
+        },
+
+        "place_share": {
+            "type": "choice",
+            "role": "share",
+            "text": "教えてくれたこと、公開してもいいか？",
+            "choices": [
+                {"id": "yes", "label": "公開していい"},
+                {"id": "no", "label": "公開しなくていい"},
+                {"id": "later", "label": "あとで決める"}
+            ],
+            "next": "@note"
+        }
+    }
+}
